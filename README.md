@@ -1,0 +1,1 @@
+# kadin-isgucui-analizi-tuik
