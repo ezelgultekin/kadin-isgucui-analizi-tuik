@@ -1,0 +1,71 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# TÜİK - Kadın İşgücüne Katılım Oranı (%) [2020-2025]
+veri = {
+    "Yıl": [2020, 2021, 2022, 2023, 2024, 2025],
+    "Okur-yazar olmayanlar": [12.4, 12.8, 13.9, 13.8, 14.6, 14.0],
+    "Lise altı eğitimliler": [24.1, 25.3, 27.1, 26.8, 27.5, 26.2],
+    "Lise": [29.9, 32.5, 36.1, 37.4, 38.5, 37.8],
+    "Mesleki veya teknik lise": [37.1, 38.5, 43.0, 45.0, 43.8, 43.2],
+    "Yükseköğretim (Üniversite+)": [65.4, 67.6, 68.8, 68.9, 68.7, 67.8]
+}
+
+df = pd.DataFrame(veri)
+
+# Grafik 1: Yıllara Göre Eğitim Düzeyinin İşgücüne Katılım Etkisi (Çizgi Grafik)
+plt.figure(figsize=(10, 6))
+for sutun in df.columns[1:]:
+    plt.plot(df["Yıl"], df[sutun], marker="o", linewidth=2.5, label=sutun)
+
+plt.title("Türkiye'de Eğitim Düzeyine Göre Kadınların İşgücüne Katılım Oranı (2020-2025)", fontsize=13, fontweight="bold")
+plt.xlabel("Yıl", fontsize=11)
+plt.ylabel("İşgücüne Katılım Oranı (%)", fontsize=11)
+plt.ylim(0, 80)
+plt.grid(True, linestyle="--", alpha=0.5)
+plt.legend(title="Eğitim Düzeyi", loc="center right")
+plt.tight_layout()
+plt.savefig("/Users/ezel/Desktop/kadin_katilim_trend.png", dpi=300)
+plt.show()
+import matplotlib.pyplot as plt
+import numpy as np
+
+# TÜİK - Kadın İşgücüne Katılım Oranı (%) Karşılaştırması: 2020 vs 2025
+egitim_duzeyleri = [
+    "Okur-yazar\nolmayanlar",
+    "Lise altı\neğitimliler",
+    "Lise",
+    "Mesleki veya\nteknik lise",
+    "Yükseköğretim\n(Üniversite+)"
+]
+
+oran_2020 = [12.4, 24.1, 29.9, 37.1, 65.4]
+oran_2025 = [14.0, 26.2, 37.8, 43.2, 67.8]
+
+x = np.arange(len(egitim_duzeyleri))
+genislik = 0.35
+
+plt.figure(figsize=(11, 6))
+cubuk1 = plt.bar(x - genislik/2, oran_2020, genislik, label="2020", color="#94a3b8")
+cubuk2 = plt.bar(x + genislik/2, oran_2025, genislik, label="2025", color="#6366f1")
+
+# Çubukların üstüne oranları yazdır
+for cubuk in cubuk1:
+    y = cubuk.get_height()
+    plt.text(cubuk.get_x() + cubuk.get_width()/2, y + 1, f"%{y}", ha="center", va="bottom", fontsize=9)
+
+for cubuk in cubuk2:
+    y = cubuk.get_height()
+    plt.text(cubuk.get_x() + cubuk.get_width()/2, y + 1, f"%{y}", ha="center", va="bottom", fontsize=9, fontweight="bold")
+
+plt.title("Eğitim Düzeyine Göre Kadın İşgücüne Katılımı: 2020 vs 2025", fontsize=13, fontweight="bold")
+plt.ylabel("İşgücüne Katılım Oranı (%)", fontsize=11)
+plt.xticks(x, egitim_duzeyleri, fontsize=10)
+plt.ylim(0, 80)
+plt.grid(axis="y", linestyle="--", alpha=0.5)
+plt.legend(fontsize=11)
+plt.tight_layout()
+
+# Doğrudan Masaüstü'ne kaydet
+plt.savefig("/Users/ezel/Desktop/kadin_2020_2025_karsilastirma.png", dpi=300)
+plt.show()
