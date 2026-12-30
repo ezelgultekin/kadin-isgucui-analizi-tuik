@@ -1,1 +1,1 @@
-# kadin-isgucui-analizi-tuik
+# kadin-isgucu-analizi-tuik
